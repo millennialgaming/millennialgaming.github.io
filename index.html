@@ -51,6 +51,16 @@ h2 { margin:2rem 0 .75rem; font-size:1rem }
 <li><a href="https://www.instagram.com/millennial_g4ming/"><b>Instagram</b><span>@millennial_g4ming</span></a></li>
 <li><a href="gear/"><b>Gaming gear</b><span>Amazon picks (Ad)</span></a></li>
 </ul>
+<script>
+(() => {
+  let last = 0
+  try { last = +localStorage.getItem('counted-links') } catch {}
+  if (Date.now() - last < 3600000) return
+  fetch('https://abacus.jasoncameron.dev/hit/millennialgaming.github.io/' + (location.hostname === 'millennialgaming.github.io' ? '' : 'test-') + 'links')
+    .then(r => { if (r.ok) localStorage.setItem('counted-links', Date.now()) })
+    .catch(() => {})
+})()
+</script>
 </main>
 </body>
 </html>
