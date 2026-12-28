@@ -69,14 +69,18 @@ li a:hover, li a:focus-visible { background:none; color:var(--yel); border-color
 </ul>
 <p class="earn">As an Amazon Associate I earn from qualifying purchases.</p>
 <script>
-(() => {
+function count(key) {
   let last = 0
-  try { last = +localStorage.getItem('counted-gear') } catch {}
+  try { last = +localStorage.getItem('counted-' + key) } catch {}
   if (Date.now() - last < 3600000) return
-  fetch('https://abacus.jasoncameron.dev/hit/millennialgaming.github.io/' + (location.hostname === 'millennialgaming.github.io' ? '' : 'test-') + 'gear')
-    .then(r => { if (r.ok) localStorage.setItem('counted-gear', Date.now()) })
-    .catch(() => {})
-})()
+  const note = t => { try { localStorage.setItem('counted-' + key, t) } catch {} }
+  note(Date.now()) // before the request: a click leaves this page
+  fetch('https://abacus.jasoncameron.dev/hit/millennialgaming.github.io/' + (location.hostname === 'millennialgaming.github.io' ? '' : 'test-') + key, { keepalive: true })
+    .then(r => { if (!r.ok) note(0) })
+    .catch(() => note(0))
+}
+count('gear')
+for (const a of document.querySelectorAll('[data-count]')) a.addEventListener('click', () => count(a.dataset.count))
 </script>
 </main>
 </body>
